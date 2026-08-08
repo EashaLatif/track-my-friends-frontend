@@ -1,0 +1,261 @@
+.location-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #F3F4F6;
+  overflow: hidden;
+}
+
+/* ── Blue Control Panel ──────────────────────────────────────────────────── */
+.loc-panel {
+  background: #1B4FD8;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Friend dropdown */
+.loc-dropdown-wrapper {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  gap: 10px;
+}
+
+.loc-dropdown-icon {
+  color: #6B7280;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.loc-dropdown {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #1F2937;
+  background: transparent;
+  cursor: pointer;
+  appearance: auto;
+}
+
+/* Date pickers row */
+.loc-dates {
+  display: flex;
+  gap: 10px;
+}
+
+.loc-date-input {
+  flex: 1;
+  background: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #1F2937;
+  outline: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Time pickers row (optional) */
+.loc-times {
+  display: flex;
+  gap: 10px;
+}
+
+.loc-time-wrapper {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 6px 12px 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.loc-time-label {
+  font-size: 11px;
+  color: #6B7280;
+  margin-bottom: 2px;
+}
+
+.loc-time-label em {
+  font-style: normal;
+  color: #9CA3AF;
+}
+
+.loc-time-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  color: #1F2937;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Buttons row */
+.loc-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-clear {
+  flex: 1;
+  padding: 11px;
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-clear:hover { background: rgba(255,255,255,0.1); }
+
+.btn-show-route {
+  flex: 1;
+  padding: 11px;
+  background: rgba(255,255,255,0.15);
+  color: #ffffff;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-show-route:hover    { background: rgba(255,255,255,0.25); }
+.btn-show-route:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.loc-error {
+  color: #FEE2E2;
+  font-size: 13px;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Content area (map + results) — map fills whatever's left after the
+   panel and the (optional) collapsible results bar, so there's no gap ──── */
+.loc-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Map — grows/shrinks with whatever space the results bar isn't using ─── */
+.loc-map-container {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* ── Results — compact bar pinned just above BottomNav; list expands on tap ── */
+.loc-results {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 45vh;
+  background: #ffffff;
+  border-top: 1px solid #E5E7EB;
+}
+
+.loc-total-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  cursor: pointer;
+}
+
+.loc-total-bar:hover { background: #F9FAFB; }
+
+/* ── Empty state — shown when the search returns no points ───────────────── */
+.loc-empty {
+  padding: 20px 24px 24px;
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 14px;
+}
+
+.loc-empty p { margin: 0; }
+
+/* ── Location list ───────────────────────────────────────────────────────── */
+.loc-list {
+  overflow-y: auto;
+  padding: 6px 16px 16px;
+}
+
+.loc-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+}
+
+/* Avatar circle */
+.loc-list-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #E5E7EB;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.loc-list-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.loc-list-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.loc-list-coords {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #374151;
+  font-family: monospace;
+}
+
+.loc-list-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #9CA3AF;
+}

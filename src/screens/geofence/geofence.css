@@ -1,0 +1,219 @@
+.geofence-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #F3F4F6;
+}
+
+/* Header */
+.geofence-header {
+  background: #1B4FD8;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.geofence-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.15); }
+
+.notif-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.notif-btn:hover { background: rgba(255,255,255,0.15); }
+
+.notif-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #EF4444;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
+
+/* Map container */
+.geofence-map-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radius label overlay */
+.radius-label {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(33, 150, 243, 0.85);
+  color: #ffffff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* Notifications panel (slides in from bottom) */
+.notif-panel {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  max-height: 50vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+  z-index: 1001;
+}
+
+.notif-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid #E5E7EB;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.notif-panel-header button {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #6B7280;
+  padding: 2px 6px;
+}
+
+.notif-panel-list {
+  overflow-y: auto;
+  padding: 8px 16px;
+}
+
+.notif-empty {
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.notif-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+.notif-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notif-title { font-size: 13px; font-weight: 600; color: #111827; }
+.notif-msg   { font-size: 13px; color: #374151; }
+.notif-time  { font-size: 11px; color: #9CA3AF; }
+
+/* ── Friend Alert Modal ──────────────────────────────────────────────────────── */
+.alert-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.alert-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px 24px;
+  width: 90%;
+  max-width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.alert-bell {
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+
+.alert-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 12px;
+}
+
+.alert-msg {
+  font-size: 15px;
+  color: #374151;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.alert-time {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin: 0 0 20px;
+}
+
+.alert-ok-btn {
+  background: transparent;
+  border: none;
+  color: #1B4FD8;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 24px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.alert-ok-btn:hover { background: #EFF6FF; }

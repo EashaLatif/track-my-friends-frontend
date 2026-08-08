@@ -1,0 +1,205 @@
+.map-screen {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Map takes all space above bottom nav */
+.leaflet-map {
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+}
+
+/* Location denied overlay */
+.location-error-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.location-error-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  max-width: 300px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.location-error-card .error-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.location-error-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.location-error-card p {
+  font-size: 14px;
+  color: #6B7280;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.location-error-card button {
+  background: #1B4FD8;
+  color: #ffffff;
+  border: none;
+  padding: 11px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.location-error-card button:hover {
+  background: #1741B6;
+}
+/* Geofence "Friend Alert" modal */
+.geofence-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.geofence-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 320px;
+  width: 88%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.geofence-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.geofence-card p {
+  font-size: 15px;
+  color: #111827;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.geofence-card .geofence-time {
+  display: block;
+  font-size: 12px;
+  color: #6B7280;
+  margin-bottom: 18px;
+}
+
+.geofence-card button {
+  display: block;
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #1B4FD8;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* My-location radius selector (50m/100m/200m/500m/1km) */
+.my-radius-controls {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 0 56px; /* extra left space so buttons don't sit on top of the leaflet zoom (+/-) control */
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: none; /* the empty strip lets clicks pass through to the map/zoom control below */
+}
+
+.my-radius-controls::-webkit-scrollbar {
+  display: none;
+}
+
+.radius-btn {
+  flex: 0 0 auto;
+  background: #ffffff;
+  color: #1B4FD8;
+  border: 1px solid #1B4FD8;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  white-space: nowrap;
+  pointer-events: auto; /* buttons stay clickable even though the container ignores clicks */
+}
+
+.radius-btn:hover {
+  background: #F3F6FF;
+}
+
+.radius-btn-active {
+  background: #1B4FD8;
+  color: #ffffff;
+}
+
+/* Geofence placement controls */
+.geofence-controls {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  gap: 8px;
+}
+
+.geofence-btn {
+  background: #ffffff;
+  color: #1B4FD8;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.geofence-btn:hover {
+  background: #F3F6FF;
+}
+
+.geofence-btn-clear {
+  color: #DC2626;
+}
+
+.geofence-hint {
+  background: #1B4FD8;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}

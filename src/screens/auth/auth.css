@@ -1,0 +1,154 @@
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 24px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+/* "Find My Friends" title — matches the serif italic blue in mockup */
+.auth-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 30px;
+  color: #1B4FD8;
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* Input field wrapper with icon */
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 13px 14px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: #1B4FD8;
+}
+
+.input-icon {
+  color: #6B7280;
+  font-size: 18px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.input-wrapper input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #1F2937;
+  background: transparent;
+}
+
+.input-wrapper input::placeholder {
+  color: #9CA3AF;
+}
+
+/* Eye icon for password show/hide */
+.eye-icon {
+  color: #6B7280;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Blue filled button — Sign In / Create Account */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: #1B4FD8;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  transition: background 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:hover {
+  background: #1741B6;
+}
+
+.btn-primary:disabled {
+  background: #93C5FD;
+  cursor: not-allowed;
+}
+
+/* White outline button — Create Account on login page */
+.btn-outline {
+  width: 100%;
+  padding: 14px;
+  background: #ffffff;
+  color: #1F2937;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.btn-outline:hover {
+  background: #F9FAFB;
+}
+
+/* Error message box */
+.error-box {
+  background: #FEE2E2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Success message box */
+.success-box {
+  background: #DCFCE7;
+  color: #16A34A;
+  border: 1px solid #BBF7D0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Back arrow for signup screen */
+.back-arrow {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #374151;
+  margin-bottom: 20px;
+  width: fit-content;
+  transition: color 0.2s;
+}
+
+.back-arrow:hover {
+  color: #1B4FD8;
+}
